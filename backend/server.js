@@ -1,7 +1,11 @@
-import express from "express";
+import http from "node:http";
+import app from "./src/app.js";
+import { env } from "./src/config/env.js";
+import { initSocket } from "./src/sockets/index.js";
 
-const server = express();
+const httpServer = http.createServer(app);
+initSocket(httpServer);
 
-console.log("Server Listening");
-
-server.listen(3000);
+httpServer.listen(env.PORT, () => {
+  console.log(`Server listening on port ${env.PORT}`);
+});

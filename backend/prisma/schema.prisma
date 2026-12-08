@@ -4,10 +4,164 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  ORGANIZER
+  ATTENDEE
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+  COMPLETED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+enum NotificationType {
+  BOOKING_CONFIRMED
+  EVENT_CANCELLED
+  NEW_REVIEW
+  REVIEW_REPLY
+  REVIEW_MENTION
+  EVENT_REMINDER
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(ATTENDEE)
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
+
+  events        Event[]
+  bookings      Booking[]
+  reviews       Review[]
+  notifications Notification[]
+  auditLogs     AuditLog[]     @relation("AuditActor")
+  refreshTokens RefreshToken[]
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+model Event {
+  id               String      @id @default(uuid())
+  organizerId      String
+  title            String
+  description      String
+  venue            String
+  startsAt         DateTime
+  endsAt           DateTime?
+  ticketPriceCents Int
+  totalTickets     Int
+  availableTickets Int
+  category         String
+  tags             String[]
+  status           EventStatus @default(DRAFT)
+  reminderSentAt   DateTime?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  deletedAt        DateTime?
+
+  organizer User      @relation(fields: [organizerId], references: [id])
+  bookings  Booking[]
+  reviews   Review[]
+
+  @@index([status, startsAt])
+  @@index([category])
+  @@index([deletedAt])
+}
+
+model Booking {
+  id          String        @id @default(uuid())
+  userId      String
+  eventId     String
+  quantity        Int
+  totalPriceCents Int
+  status          BookingStatus @default(CONFIRMED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  user  User  @relation(fields: [userId], references: [id])
+  event Event @relation(fields: [eventId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([eventId, status])
+}
+
+model Review {
+  id        String    @id @default(uuid())
+  userId    String
+  eventId   String
+  parentId  String?
+  rating    Int?
+  comment   String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  user    User     @relation(fields: [userId], references: [id])
+  event   Event    @relation(fields: [eventId], references: [id])
+  parent  Review?  @relation("ReviewReply", fields: [parentId], references: [id])
+  replies Review[] @relation("ReviewReply")
+
+  @@index([eventId])
+  @@index([deletedAt])
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  title     String
+  message   String
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, isRead, type])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id])
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId])
 }
