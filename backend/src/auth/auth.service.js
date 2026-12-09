@@ -89,5 +89,26 @@ export async function refresh(refreshToken) {
     stored.expiresAt < new Date() ||
     stored.userId !== payload.sub
   )
-    throw new AppError("");
+    throw new AppError("Invalid or expired refresh token", 401);
+
+  if (!stored.user.isActive || stored.user.deletedAt)
+    throw new AppError("Account is unavailable", 403);
+
+  const accessToken = signAccessToken(stored.user);
+  const newRefreshToken = signRefreshToken(stored.user);
+
+  await prisma.$transaction([
+    prisma.refreshToken.update({
+      where: { id: stored.id },
+      data: { revokedAt: new Date() },
+    }),
+    prisma.refreshToken.create({
+      data: {
+        userId: stored.user.id,
+        tokenHash: hashToken(newRefreshToken),
+        expiresAt: new Date(Date.now() + REFRESH_TTL_MS),
+      },
+    }),
+  ]);
+  return { accessToken, refreshToken: newRefreshToken };
 }

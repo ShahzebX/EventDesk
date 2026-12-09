@@ -20,9 +20,13 @@ export function signAccessToken(user) {
 }
 
 export function signRefreshToken(user) {
-  return jwt.sign({ sub: user.id }, env.JWT_REFRESH_SECRET, {
-    expiresIn: "7d",
-  });
+  return jwt.sign(
+    { sub: user.id, jti: crypto.randomUUID() },
+    env.JWT_REFRESH_SECRET,
+    {
+      expiresIn: "7d",
+    },
+  );
 }
 
 export function verifyAccessToken(token) {
