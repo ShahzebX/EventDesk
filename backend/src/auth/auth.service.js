@@ -1,14 +1,13 @@
-import prisma from "../config/prisma";
-import { AppError } from "../middleware/errorHandler";
+import prisma from "../config/prisma.js";
+import { AppError } from "../middleware/errorHandler.js";
 import {
   comparePassword,
   hashPassword,
   signAccessToken,
   hashToken,
-  verifyAccessToken,
   signRefreshToken,
   verifyRefreshToken,
-} from "../auth/auth.utils";
+} from "../auth/auth.utils.js";
 
 const REFRESH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -66,7 +65,7 @@ export async function login({ email, password }) {
   if (!user.isActive) throw new AppError("Account is deactivated", 403);
 
   const tokens = await issueTokens(user);
-  return { user: sanitizeUser(user), tokens };
+  return { user: sanitizeUser(user), ...tokens };
 }
 
 export async function refresh(refreshToken) {
@@ -111,4 +110,11 @@ export async function refresh(refreshToken) {
     }),
   ]);
   return { accessToken, refreshToken: newRefreshToken };
+}
+
+export async function logout(refreshToken) {
+  await prisma.refreshToken.updateMany({
+    where: { tokenHash: hashToken(refreshToken), revokedAt: null },
+    data: { revokedAt: new Date() },
+  });
 }
