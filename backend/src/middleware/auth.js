@@ -34,6 +34,26 @@ export async function authenticate(req, res, next) {
   next();
 }
 
+export async function optionalAuthenticate(req, res, next) {
+  const header = req.headers.authorization;
+  if (!header?.startsWith("Bearer ")) return next();
+
+  let payload;
+  try {
+    payload = verifyAccessToken(header.slice(7));
+  } catch {
+    return next();
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: payload.sub },
+    select: { id: true, name: true, email: true, role: true, isActive: true, deletedAt: true },
+  });
+
+  if (user && !user.deletedAt && user.isActive) req.user = user;
+  next();
+}
+
 export function authorize(...roles) {
   return (req, res, next) => {
     if (!req.user) throw new AppError("Authentication required", 401);

@@ -1,6 +1,8 @@
 import cors from "cors";
 import express from "express";
 import authRoutes from "./auth/auth.routes.js";
+import userRoutes from "./users/users.route.js";
+import eventRoutes from "./events/events.routes.js";
 import { env } from "./config/env.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
 
@@ -19,6 +21,8 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/events", eventRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
