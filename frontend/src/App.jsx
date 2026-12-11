@@ -1,4 +1,4 @@
-import { Bell, ClipboardList, Shield, User } from 'lucide-react'
+import { ClipboardList, Shield } from 'lucide-react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell.jsx'
 import {
@@ -17,8 +17,10 @@ import { BookingDetailPage } from './pages/bookings/BookingDetailPage.jsx'
 import { BookingsPage } from './pages/bookings/BookingsPage.jsx'
 import { EventDetailPage } from './pages/events/EventDetailPage.jsx'
 import { EventsPage } from './pages/events/EventsPage.jsx'
+import { NotificationsPage } from './pages/notifications/NotificationsPage.jsx'
 import { EventFormPage } from './pages/organizer/EventFormPage.jsx'
 import { OrganizerEventsPage } from './pages/organizer/OrganizerEventsPage.jsx'
+import { ProfilePage } from './pages/profile/ProfilePage.jsx'
 
 function App() {
   return (
@@ -43,26 +45,9 @@ function App() {
                   <Route path="/bookings/:id" element={<BookingDetailPage />} />
                   <Route
                     path="/notifications"
-                    element={
-                      <PhasePlaceholderPage
-                        title="Notifications"
-                        phaseLabel="Notification center arrives in Phase 5"
-                        description="Real-time alerts with read/unread filtering and type filters."
-                        icon={<Bell size={20} />}
-                      />
-                    }
+                    element={<NotificationsPage />}
                   />
-                  <Route
-                    path="/profile"
-                    element={
-                      <PhasePlaceholderPage
-                        title="Profile & Security"
-                        phaseLabel="Profile settings arrive in Phase 5"
-                        description="Update your display name, email address, and password."
-                        icon={<User size={20} />}
-                      />
-                    }
-                  />
+                  <Route path="/profile" element={<ProfilePage />} />
                 </Route>
 
                 <Route

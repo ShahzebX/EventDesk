@@ -4,5 +4,8 @@
 @import './components/layout/layout.css';
 @import './pages/auth/auth.css';
 @import './pages/events/events.css';
+@import './pages/events/reviews.css';
 @import './pages/bookings/bookings.css';
 @import './pages/organizer/organizer.css';
+@import './pages/notifications/notifications.css';
+@import './pages/profile/profile.css';

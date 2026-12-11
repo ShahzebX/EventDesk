@@ -22,6 +22,7 @@ import {
   StatusBadge,
   useToast,
 } from '../../components/ui/index.js'
+import { EventReviewsSection } from '../../components/reviews/EventReviewsSection.jsx'
 import { useAuth } from '../../context/authContext.js'
 import { api } from '../../lib/api.js'
 import { formatDateRange, formatPrice } from '../../lib/format.js'
@@ -332,16 +333,10 @@ export function EventDetailPage() {
             </CardBody>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <h2>Attendee reviews</h2>
-            </CardHeader>
-            <CardBody>
-              <p style={{ color: 'var(--ink-secondary)' }}>
-                Verified attendee reviews and organizer replies will appear here in Phase 5.
-              </p>
-            </CardBody>
-          </Card>
+          <EventReviewsSection
+            eventId={event.id}
+            organizerId={event.organizerId}
+          />
         </div>
 
         <aside className="ed-booking-panel" aria-label="Ticket booking">
