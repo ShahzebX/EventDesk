@@ -1,6 +1,8 @@
 import { logAudit } from "../audit/audit.service.js";
 import prisma from "../config/prisma.js";
 import { AppError } from "../middleware/errorHandler.js";
+import { notifyEventCancelled } from "../notifications/notifications.dispatcher.js";
+import { emitTicketsUpdated } from "../sockets/index.js";
 
 const EDITABLE_STATUSES = ["DRAFT", "PUBLISHED"];
 
@@ -159,7 +161,9 @@ export async function updateEvent(actor, id, data) {
     );
   }
 
-  return prisma.event.findUnique({ where: { id } });
+  const updated = await prisma.event.findUnique({ where: { id } });
+  if (delta !== 0) emitTicketsUpdated(id, updated.availableTickets);
+  return updated;
 }
 
 export async function publishEvent(actor, id) {
@@ -203,7 +207,7 @@ export async function cancelEvent(actor, id) {
     return updated;
   });
 
-  // TODO (Notifications step): notify all CONFIRMED bookers of this event
+  notifyEventCancelled(cancelled);
 
   return cancelled;
 }

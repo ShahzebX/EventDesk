@@ -1,13 +1,15 @@
 import { logAudit } from "../audit/audit.service.js";
 import prisma from "../config/prisma.js";
 import { AppError } from "../middleware/errorHandler.js";
+import { notifyBookingConfirmed } from "../notifications/notifications.dispatcher.js";
+import { emitTicketsUpdated } from "../sockets/index.js";
 
 const EVENT_SUMMARY = {
   select: { id: true, title: true, venue: true, startsAt: true, status: true },
 };
 
 export async function createBooking(actor, { eventId, quantity }) {
-  const booking = await prisma.$transaction(async (tx) => {
+  const result = await prisma.$transaction(async (tx) => {
     const event = await tx.event.findFirst({
       where: { id: eventId, deletedAt: null },
     });
@@ -36,6 +38,11 @@ export async function createBooking(actor, { eventId, quantity }) {
     });
     if (count === 0) throw new AppError("Not enough tickets available", 409);
 
+    const { availableTickets } = await tx.event.findUnique({
+      where: { id: eventId },
+      select: { availableTickets: true },
+    });
+
     const created = await tx.booking.create({
       data: {
         userId: actor.id,
@@ -57,13 +64,13 @@ export async function createBooking(actor, { eventId, quantity }) {
       tx,
     );
 
-    return created;
+    return { booking: created, availableTickets };
   });
 
-  // TODO (Notifications step): enqueue BOOKING_CONFIRMED notification for actor.id
-  // TODO (Real-time step): broadcast new availableTickets to room `event:${eventId}`
+  notifyBookingConfirmed(result.booking);
+  emitTicketsUpdated(eventId, result.availableTickets);
 
-  return booking;
+  return result.booking;
 }
 
 export async function listMyBookings(actor, { page, limit, status }) {
@@ -117,7 +124,7 @@ export async function cancelBooking(actor, id) {
     );
   }
 
-  const cancelled = await prisma.$transaction(async (tx) => {
+  const result = await prisma.$transaction(async (tx) => {
     // Conditional update: if two cancel requests race, only one flips the
     // status, so tickets are returned to the pool exactly once.
     const { count } = await tx.booking.updateMany({
@@ -126,9 +133,10 @@ export async function cancelBooking(actor, id) {
     });
     if (count === 0) throw new AppError("Booking is already cancelled", 409);
 
-    await tx.event.update({
+    const { availableTickets } = await tx.event.update({
       where: { id: booking.eventId },
       data: { availableTickets: { increment: booking.quantity } },
+      select: { availableTickets: true },
     });
 
     await logAudit(
@@ -142,13 +150,16 @@ export async function cancelBooking(actor, id) {
       tx,
     );
 
-    return tx.booking.findUnique({
-      where: { id },
-      include: { event: EVENT_SUMMARY },
-    });
+    return {
+      booking: await tx.booking.findUnique({
+        where: { id },
+        include: { event: EVENT_SUMMARY },
+      }),
+      availableTickets,
+    };
   });
 
-  // TODO (Real-time step): broadcast new availableTickets to room `event:${booking.eventId}`
+  emitTicketsUpdated(booking.eventId, result.availableTickets);
 
-  return cancelled;
+  return result.booking;
 }

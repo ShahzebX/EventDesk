@@ -4,6 +4,7 @@ import authRoutes from "./auth/auth.routes.js";
 import userRoutes from "./users/users.route.js";
 import eventRoutes from "./events/events.routes.js";
 import bookingRoutes from "./bookings/bookings.routes.js";
+import notificationRoutes from "./notifications/notifications.routes.js";
 import { env } from "./config/env.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
 
@@ -25,6 +26,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/bookings", bookingRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
