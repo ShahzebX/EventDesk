@@ -178,7 +178,7 @@ export function EventsPage() {
 
         {isOrganizer && (
           <Link
-            to="/organizer/events"
+            to="/organizer/events/new"
             className="ed-btn ed-btn--primary ed-btn--md"
           >
             <Plus size={16} aria-hidden="true" />

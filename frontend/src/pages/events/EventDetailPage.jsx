@@ -248,7 +248,11 @@ export function EventDetailPage() {
               <h1>{event.title}</h1>
               {canEdit && (
                 <Link
-                  to="/organizer/events"
+                  to={
+                    event.status === 'DRAFT' || event.status === 'PUBLISHED'
+                      ? `/organizer/events/${event.id}/edit`
+                      : '/organizer/events'
+                  }
                   className="ed-btn ed-btn--secondary ed-btn--sm"
                 >
                   <Pencil size={14} aria-hidden="true" />

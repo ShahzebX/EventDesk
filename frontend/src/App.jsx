@@ -1,4 +1,4 @@
-import { Bell, ClipboardList, Shield, User, Wrench } from 'lucide-react'
+import { Bell, ClipboardList, Shield, User } from 'lucide-react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell.jsx'
 import {
@@ -17,6 +17,8 @@ import { BookingDetailPage } from './pages/bookings/BookingDetailPage.jsx'
 import { BookingsPage } from './pages/bookings/BookingsPage.jsx'
 import { EventDetailPage } from './pages/events/EventDetailPage.jsx'
 import { EventsPage } from './pages/events/EventsPage.jsx'
+import { EventFormPage } from './pages/organizer/EventFormPage.jsx'
+import { OrganizerEventsPage } from './pages/organizer/OrganizerEventsPage.jsx'
 
 function App() {
   return (
@@ -68,14 +70,15 @@ function App() {
                 >
                   <Route
                     path="/organizer/events"
-                    element={
-                      <PhasePlaceholderPage
-                        title="Organizer Studio"
-                        phaseLabel="Organizer studio arrives in Phase 4"
-                        description="Create draft events, adjust ticket capacity, publish, or cancel events."
-                        icon={<Wrench size={20} />}
-                      />
-                    }
+                    element={<OrganizerEventsPage />}
+                  />
+                  <Route
+                    path="/organizer/events/new"
+                    element={<EventFormPage />}
+                  />
+                  <Route
+                    path="/organizer/events/:id/edit"
+                    element={<EventFormPage />}
                   />
                 </Route>
 
