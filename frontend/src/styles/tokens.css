@@ -1,0 +1,89 @@
+:root {
+  /* Core surfaces & ink */
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-muted: #eef0f4;
+  --surface-hover: #f1f4f8;
+  --border: #d8dee6;
+  --border-strong: #b8c2cf;
+  --ink: #111827;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+
+  /* Primary accent (Deep Cerulean) */
+  --accent: #0f52ba;
+  --accent-hover: #0b3f91;
+  --accent-active: #092f6d;
+  --accent-soft: #ebf2fc;
+  --accent-border: #b8d0f5;
+  --accent-ink: #ffffff;
+
+  /* Semantic statuses */
+  --success: #0f766e;
+  --success-bg: #e6f4f1;
+  --success-border: #99d5c9;
+
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-active: #7f1d1d;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-ink: #ffffff;
+
+  --info: #1d4ed8;
+  --info-bg: #eff6ff;
+  --info-border: #bfdbfe;
+
+  --neutral: #475569;
+  --neutral-bg: #f1f5f9;
+  --neutral-border: #cbd5e1;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* Elevation (overlays only; cards use 1px border) */
+  --shadow-overlay:
+    0 12px 28px -6px rgba(15, 23, 42, 0.14),
+    0 4px 10px -2px rgba(15, 23, 42, 0.06);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+
+  /* Z-index layers */
+  --z-dropdown: 20;
+  --z-sticky: 30;
+  --z-toast: 50;
+  --z-dialog: 60;
+}
