@@ -3,3 +3,5 @@
 @import './components/ui/ui.css';
 @import './components/layout/layout.css';
 @import './pages/auth/auth.css';
+@import './pages/events/events.css';
+@import './pages/bookings/bookings.css';

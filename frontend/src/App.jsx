@@ -1,12 +1,4 @@
-import {
-  Bell,
-  Calendar,
-  ClipboardList,
-  Shield,
-  Ticket,
-  User,
-  Wrench,
-} from 'lucide-react'
+import { Bell, ClipboardList, Shield, User, Wrench } from 'lucide-react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell.jsx'
 import {
@@ -21,6 +13,10 @@ import { NotFoundPage } from './pages/NotFoundPage.jsx'
 import { PhasePlaceholderPage } from './pages/PhasePlaceholderPage.jsx'
 import { LoginPage } from './pages/auth/LoginPage.jsx'
 import { RegisterPage } from './pages/auth/RegisterPage.jsx'
+import { BookingDetailPage } from './pages/bookings/BookingDetailPage.jsx'
+import { BookingsPage } from './pages/bookings/BookingsPage.jsx'
+import { EventDetailPage } from './pages/events/EventDetailPage.jsx'
+import { EventsPage } from './pages/events/EventsPage.jsx'
 
 function App() {
   return (
@@ -32,31 +28,8 @@ function App() {
               <Route element={<AppShell />}>
                 <Route path="/" element={<Navigate to="/events" replace />} />
 
-                <Route
-                  path="/events"
-                  element={
-                    <PhasePlaceholderPage
-                      title="Events"
-                      phaseLabel="Event catalog arrives in Phase 3"
-                      description="Filterable published events with live ticket availability and sorting."
-                      icon={<Calendar size={20} />}
-                    />
-                  }
-                />
-
-                <Route
-                  path="/events/:id"
-                  element={
-                    <PhasePlaceholderPage
-                      title="Event Details"
-                      phaseLabel="Event details & live booking arrive in Phase 3"
-                      description="Real-time Socket.IO ticket inventory, booking form, and verified reviews."
-                      icon={<Ticket size={20} />}
-                      actionTo="/events"
-                      actionLabel="Back to events"
-                    />
-                  }
-                />
+                <Route path="/events" element={<EventsPage />} />
+                <Route path="/events/:id" element={<EventDetailPage />} />
 
                 <Route element={<GuestOnlyRoute />}>
                   <Route path="/login" element={<LoginPage />} />
@@ -64,17 +37,8 @@ function App() {
                 </Route>
 
                 <Route element={<ProtectedRoute />}>
-                  <Route
-                    path="/bookings"
-                    element={
-                      <PhasePlaceholderPage
-                        title="My Bookings"
-                        phaseLabel="Bookings history arrives in Phase 3"
-                        description="Review confirmed and cancelled reservations or cancel tickets."
-                        icon={<Ticket size={20} />}
-                      />
-                    }
-                  />
+                  <Route path="/bookings" element={<BookingsPage />} />
+                  <Route path="/bookings/:id" element={<BookingDetailPage />} />
                   <Route
                     path="/notifications"
                     element={
