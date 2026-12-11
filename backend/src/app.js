@@ -12,12 +12,13 @@ import { errorHandler, notFound } from "./middleware/errorHandler.js";
 
 const app = express();
 
-// app.use(
-//   cors({
-//     origin: env.CLIENT_URL,
-//     credentials: true,
-//   }),
-// );
+app.use(
+  cors({
+    origin: env.CLIENT_URL,
+    credentials: true,
+  }),
+);
+
 app.use(express.json());
 
 app.get("/health", (req, res) => {
