@@ -15,12 +15,12 @@ import { useAuth } from '../../context/authContext.js'
 import { useNotifications } from '../../context/notificationContext.js'
 import { Button, StatusBadge, useToast } from '../ui/index.js'
 
-function getNavClass({ isActive }) {
-  return `ed-nav__link ${isActive ? 'ed-nav__link--active' : ''}`.trim()
+function getNavClass(isActive, forceActive = false) {
+  return `ed-nav__link ${isActive || forceActive ? 'ed-nav__link--active' : ''}`.trim()
 }
 
-function getMobileNavClass({ isActive }) {
-  return `ed-mobile-drawer__link ${isActive ? 'ed-mobile-drawer__link--active' : ''}`.trim()
+function getMobileNavClass(isActive, forceActive = false) {
+  return `ed-mobile-drawer__link ${isActive || forceActive ? 'ed-mobile-drawer__link--active' : ''}`.trim()
 }
 
 export function AppShell() {
@@ -44,7 +44,14 @@ export function AppShell() {
       ? [{ to: '/organizer/events', label: 'Organizer Studio', icon: Wrench }]
       : []),
     ...(isAdmin
-      ? [{ to: '/admin/users', label: 'Admin', icon: Shield }]
+      ? [
+          {
+            to: '/admin/users',
+            label: 'Admin',
+            icon: Shield,
+            matchPrefix: '/admin',
+          },
+        ]
       : []),
   ]
 
@@ -80,8 +87,18 @@ export function AppShell() {
             <nav className="ed-nav" aria-label="Main navigation">
               {navItems.map((item) => {
                 const Icon = item.icon
+                const prefixMatch = Boolean(
+                  item.matchPrefix &&
+                    location.pathname.startsWith(item.matchPrefix),
+                )
                 return (
-                  <NavLink key={item.to} to={item.to} className={getNavClass}>
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className={({ isActive }) =>
+                      getNavClass(isActive, prefixMatch)
+                    }
+                  >
                     <Icon size={15} aria-hidden="true" />
                     <span>{item.label}</span>
                   </NavLink>
@@ -162,15 +179,30 @@ export function AppShell() {
           className={`ed-mobile-drawer ${mobileOpen ? 'ed-mobile-drawer--open' : ''}`.trim()}
         >
           <nav className="ed-mobile-drawer__nav" aria-label="Mobile navigation">
-            {navItems.map((item) => (
-              <NavLink key={item.to} to={item.to} className={getMobileNavClass}>
-                <span>{item.label}</span>
-              </NavLink>
-            ))}
+            {navItems.map((item) => {
+              const prefixMatch = Boolean(
+                item.matchPrefix &&
+                  location.pathname.startsWith(item.matchPrefix),
+              )
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    getMobileNavClass(isActive, prefixMatch)
+                  }
+                >
+                  <span>{item.label}</span>
+                </NavLink>
+              )
+            })}
 
             {isAuthenticated && (
               <>
-                <NavLink to="/notifications" className={getMobileNavClass}>
+                <NavLink
+                  to="/notifications"
+                  className={({ isActive }) => getMobileNavClass(isActive)}
+                >
                   <span>Notifications</span>
                   {unreadCount > 0 && (
                     <span className="ed-badge ed-badge--accent tabular">
@@ -178,7 +210,10 @@ export function AppShell() {
                     </span>
                   )}
                 </NavLink>
-                <NavLink to="/profile" className={getMobileNavClass}>
+                <NavLink
+                  to="/profile"
+                  className={({ isActive }) => getMobileNavClass(isActive)}
+                >
                   <span>{user.name}</span>
                   <StatusBadge status={user.role} />
                 </NavLink>

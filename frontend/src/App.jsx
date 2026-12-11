@@ -1,4 +1,3 @@
-import { ClipboardList, Shield } from 'lucide-react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell.jsx'
 import {
@@ -10,7 +9,8 @@ import { ToastProvider } from './components/ui/index.js'
 import { AuthProvider } from './context/AuthProvider.jsx'
 import { NotificationProvider } from './context/NotificationProvider.jsx'
 import { NotFoundPage } from './pages/NotFoundPage.jsx'
-import { PhasePlaceholderPage } from './pages/PhasePlaceholderPage.jsx'
+import { AdminAuditLogsPage } from './pages/admin/AdminAuditLogsPage.jsx'
+import { AdminUsersPage } from './pages/admin/AdminUsersPage.jsx'
 import { LoginPage } from './pages/auth/LoginPage.jsx'
 import { RegisterPage } from './pages/auth/RegisterPage.jsx'
 import { BookingDetailPage } from './pages/bookings/BookingDetailPage.jsx'
@@ -69,26 +69,13 @@ function App() {
 
                 <Route element={<RoleRoute allowedRoles={['ADMIN']} />}>
                   <Route
-                    path="/admin/users"
-                    element={
-                      <PhasePlaceholderPage
-                        title="User Administration"
-                        phaseLabel="Admin user console arrives in Phase 6"
-                        description="Manage user roles, active status, and soft deletions."
-                        icon={<Shield size={20} />}
-                      />
-                    }
+                    path="/admin"
+                    element={<Navigate to="/admin/users" replace />}
                   />
+                  <Route path="/admin/users" element={<AdminUsersPage />} />
                   <Route
                     path="/admin/audit-logs"
-                    element={
-                      <PhasePlaceholderPage
-                        title="Audit Logs"
-                        phaseLabel="Audit log viewer arrives in Phase 6"
-                        description="Inspect actor actions, entity types, and JSON metadata."
-                        icon={<ClipboardList size={20} />}
-                      />
-                    }
+                    element={<AdminAuditLogsPage />}
                   />
                 </Route>
 
