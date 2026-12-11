@@ -1,28 +1,30 @@
 # EventDesk Frontend
 
-React + Vite client for the **EventDesk** event management and ticket booking platform.
+React 19 + Vite 8 client for the **EventDesk** event management and ticket booking platform.
 
 ## Scripts
 
-- `npm run dev` — Start the Vite development server (`http://localhost:5173`)
+- `npm run dev` — Start the Vite dev server on `http://localhost:5173` (proxies `/api` and `/socket.io` to `http://localhost:3000`)
 - `npm run build` — Build the production bundle into `dist/`
-- `npm run lint` — Run ESLint across the frontend source
+- `npm run lint` — Run ESLint across `src/` and config files
 - `npm run preview` — Preview the production build locally
 
-## Backend Connection
+## Environment Variables
 
-The EventDesk API runs separately under `../backend` (default `http://localhost:3000`, CORS configured for `http://localhost:5173`).
+Copy `.env.example` to `.env` if the backend runs on a separate origin in production:
 
-## Workspace Structure
+- `VITE_API_URL` — Optional API origin (leave empty in local dev to use the Vite proxy)
+- `VITE_SOCKET_URL` — Optional Socket.IO origin (leave empty in local dev to use the Vite proxy)
+- `VITE_PROXY_TARGET` — Dev server proxy target (defaults to `http://localhost:3000`)
 
-```text
-frontend/
-├── index.html
-├── eslint.config.js
-├── vite.config.js
-├── public/
-└── src/
-    ├── App.jsx
-    ├── index.css
-    └── main.jsx
-```
+## Routes by Role
+
+- **Public:** `/events`, `/events/:id`, `/login`, `/register`
+- **Authenticated:** `/bookings`, `/bookings/:id`, `/notifications`, `/profile`
+- **Organizer / Admin:** `/organizer/events`, `/organizer/events/new`, `/organizer/events/:id/edit`
+- **Admin:** `/admin/users`, `/admin/audit-logs`
+
+## Real-Time Socket.IO Events
+
+- Joins `event:<id>` on event detail pages to receive live `tickets:updated` inventory counts (`{ eventId, availableTickets }`).
+- Authenticates with `{ auth: { token } }` when signed in to receive live `notification:new` events and update the unread badge.

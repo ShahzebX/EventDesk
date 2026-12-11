@@ -282,14 +282,14 @@ export function AdminAuditLogsPage() {
       </form>
 
       {isLoading ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className="ed-stack-sm">
           <SkeletonCard lines={2} />
           <SkeletonCard lines={2} />
         </div>
       ) : fetchState.error ? (
         <Alert tone="danger" title="Could not load audit logs" role="alert">
           <p>{fetchState.error}</p>
-          <div style={{ marginTop: '0.75rem' }}>
+          <div className="ed-alert-action">
             <Button
               size="sm"
               variant="secondary"

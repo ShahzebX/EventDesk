@@ -109,13 +109,62 @@ pre,
   border: 0;
 }
 
+.ed-mt-2 {
+  margin-top: var(--space-2);
+}
+
+.ed-mt-3 {
+  margin-top: var(--space-3);
+}
+
+.ed-mt-4 {
+  margin-top: var(--space-4);
+}
+
+.ed-stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ed-muted {
+  color: var(--ink-secondary);
+}
+
+.ed-alert-action {
+  margin-top: var(--space-3);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ed-btn,
+  .ed-control,
+  .ed-card,
+  .ed-nav__link,
+  .ed-bell-link,
+  .ed-user-link,
+  .ed-pagination__page,
+  .ed-segmented__btn,
+  .ed-admin-tab,
+  .ed-tag,
+  .ed-role-option,
+  .ed-star-btn,
+  .ed-qty-btn {
+    transition-duration: 0.01ms;
+  }
+
+  .ed-btn:active:not(:disabled) {
+    transform: none;
+  }
+
+  .ed-skeleton {
+    animation: none;
+  }
+
+  .ed-spin {
+    animation-duration: 2.5s;
   }
 }

@@ -56,6 +56,7 @@
   line-height: 1.3;
   color: var(--ink);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .ed-event-card__title:hover {
@@ -226,6 +227,7 @@
 
 .ed-event-desc {
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   color: var(--ink-secondary);
   line-height: 1.65;
 }

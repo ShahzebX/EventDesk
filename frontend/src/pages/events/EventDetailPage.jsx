@@ -167,7 +167,7 @@ export function EventDetailPage() {
         </Link>
         <Alert tone="danger" title="Could not load event" role="alert">
           <p>{fetchState.error}</p>
-          <div style={{ marginTop: '0.75rem' }}>
+          <div className="ed-alert-action">
             <Button size="sm" variant="secondary" onClick={refreshEvent}>
               Retry
             </Button>

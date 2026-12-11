@@ -335,7 +335,7 @@ export function EventReviewsSection({ eventId, organizerId }) {
         )}
 
         {isLoading ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div className="ed-stack-sm">
             <Skeleton width="35%" height="1rem" />
             <Skeleton width="90%" height="0.875rem" />
             <Skeleton width="70%" height="0.875rem" />
@@ -642,7 +642,7 @@ export function EventReviewsSection({ eventId, organizerId }) {
               })}
             </div>
 
-            <div style={{ marginTop: 'var(--space-4)' }}>
+            <div className="ed-mt-4">
               <Pagination
                 page={fetchState.pagination.page}
                 totalPages={fetchState.pagination.totalPages}

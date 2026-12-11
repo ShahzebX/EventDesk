@@ -34,6 +34,7 @@
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .ed-studio-card__title:hover {

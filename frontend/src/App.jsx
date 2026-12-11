@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell.jsx'
+import { ErrorBoundary } from './components/routing/ErrorBoundary.jsx'
 import {
   GuestOnlyRoute,
   ProtectedRoute,
@@ -28,7 +29,8 @@ function App() {
       <ToastProvider>
         <AuthProvider>
           <NotificationProvider>
-            <Routes>
+            <ErrorBoundary>
+              <Routes>
               <Route element={<AppShell />}>
                 <Route path="/" element={<Navigate to="/events" replace />} />
 
@@ -82,6 +84,7 @@ function App() {
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
             </Routes>
+            </ErrorBoundary>
           </NotificationProvider>
         </AuthProvider>
       </ToastProvider>

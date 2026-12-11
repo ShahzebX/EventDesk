@@ -106,6 +106,7 @@
 .ed-review-item__comment {
   margin-top: var(--space-2);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   color: var(--ink-secondary);
 }
 

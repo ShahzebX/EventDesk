@@ -75,6 +75,7 @@
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .ed-booking-card__title:hover {

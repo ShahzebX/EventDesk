@@ -113,7 +113,7 @@ export function BookingDetailPage() {
         </Link>
         <Alert tone="danger" title="Could not load booking" role="alert">
           <p>{fetchState.error}</p>
-          <div style={{ marginTop: '0.75rem' }}>
+          <div className="ed-alert-action">
             <Button
               size="sm"
               variant="secondary"

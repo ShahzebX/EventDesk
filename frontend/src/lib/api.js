@@ -139,13 +139,22 @@ export async function apiRequest(path, options = {}) {
     }
   }
 
-  const response = await fetch(buildUrl(path, query), {
-    method,
-    headers,
-    signal,
-    body:
-      body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
-  })
+  let response
+  try {
+    response = await fetch(buildUrl(path, query), {
+      method,
+      headers,
+      signal,
+      body:
+        body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
+    })
+  } catch (err) {
+    if (err?.name === 'AbortError') throw err
+    throw new ApiError(
+      'Unable to reach the server. Check your connection and try again.',
+      0,
+    )
+  }
 
   const normalizedPath = path.startsWith('/') ? path : `/${path}`
 

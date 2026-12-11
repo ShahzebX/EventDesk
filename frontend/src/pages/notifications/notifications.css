@@ -66,11 +66,13 @@
   font-size: var(--text-md);
   font-weight: 600;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .ed-notif-card__message {
   font-size: var(--text-base);
   color: var(--ink-secondary);
+  overflow-wrap: anywhere;
 }
 
 .ed-notif-card__time {
