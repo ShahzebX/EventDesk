@@ -52,17 +52,12 @@ export function initSocket(httpServer) {
   return io;
 }
 
-export function getIO() {
-  if (!io) throw new Error("Socket.IO has not been initialized");
-  return io;
-}
-
 // Safe no-ops when Socket.IO isn't initialized (e.g. scripts/tests).
 export function emitToUser(userId, eventName, payload) {
   io?.to(userRoom(userId)).emit(eventName, payload);
 }
 
-export function emitToEvent(eventId, eventName, payload) {
+function emitToEvent(eventId, eventName, payload) {
   io?.to(eventRoom(eventId)).emit(eventName, payload);
 }
 

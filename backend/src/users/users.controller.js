@@ -1,4 +1,4 @@
-import { AppError } from "../middleware/errorHandler.js";
+import { parse } from "../utils/validate.js";
 import {
   changePasswordSchema,
   changeRoleSchema,
@@ -7,12 +7,6 @@ import {
   updateProfileSchema,
 } from "./users.schema.js";
 import * as usersService from "./users.service.js";
-
-function parse(schema, input) {
-  const result = schema.safeParse(input);
-  if (!result.success) throw new AppError(result.error.issues[0].message, 400);
-  return result.data;
-}
 
 export async function getMe(req, res) {
   const user = await usersService.getMe(req.user.id);

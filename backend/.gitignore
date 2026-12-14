@@ -4,8 +4,4 @@ node_modules
 
 /generated/prisma
 
-.windsurf
-.claude
-.agents
-
 jsconfig.json
